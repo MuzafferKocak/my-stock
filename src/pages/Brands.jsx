@@ -37,17 +37,15 @@ const Brands = () => {
       />
 
       {loading && (
-        <CardSkeleton>
-          <BrandCard />
-        </CardSkeleton>
+        <CardSkeleton />
       )}
 
       {!loading && !brands?.length && <ErrorMessage />}
 
       {!loading && brands?.length > 0 && (
-        <Grid container spacing={2} mt={3} justifyContent={"center"}>
+        <Grid container spacing={2}>
           {brands.map((brand) => (
-            <Grid item key={brand._id} xs={12} sm={6} md={4}>
+            <Grid key={brand._id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
               <BrandCard
                 brand={brand}
                 handleOpen={handleOpen}

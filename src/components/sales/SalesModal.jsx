@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Button from "@mui/material/Button";
 import InputLabel from "@mui/material/InputLabel";
-import { FormControl, MenuItem, Select, TextField } from "@mui/material";
+import { FormControl, MenuItem, Select, TextField, Typography } from "@mui/material";
 import { modalStyle } from "../../styles/globalStyles";
 import useStockRequest from "../../services/useStockRequest";
 import { useSelector } from "react-redux";
@@ -32,9 +32,12 @@ export default function SalesModal({ open, handleClose, info, setInfo }) {
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
+       
       >
         <Box sx={modalStyle}>
+          <Typography id="modal-modal-title" variant="h6" component="h2" sx={{ mb: 2 }}>
+            {info._id ? "Edit Sale" : "New Sale"}
+          </Typography>
           <Box
             sx={{ display: "flex", flexDirection: "column", gap: 2 }}
             component={"form"}

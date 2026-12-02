@@ -5,7 +5,6 @@ import Grid from "@mui/material/Grid2";
 import FirmCard from "../components/firms/FirmCard";
 import FirmModal from "../components/firms/FirmModal";
 import { CardSkeleton, ErrorMessage } from "../components/DataFetchMessages";
-import BrandCard from "../components/brand/BrandCard";
 import PageHeader from "../components/PageHeader";
 
 const Firms = () => {
@@ -53,17 +52,15 @@ const Firms = () => {
       />
 
       {loading && (
-        <CardSkeleton>
-          <BrandCard />
-        </CardSkeleton>
+        <CardSkeleton />
       )}
 
       {!loading && !firms?.length && <ErrorMessage />}
 
       {!loading && firms?.length > 0 && (
-        <Grid container spacing={2} mt={3} justifyContent={"center"}>
+        <Grid container spacing={2}>
           {firms.map((firm) => (
-            <Grid item key={firm._id} xs={12} sm={6} md={4}>
+            <Grid key={firm._id} size={{ xs: 12, sm: 6, lg: 4 }}>
               <FirmCard firm={firm} handleOpen={handleOpen} setInfo={setInfo} />
             </Grid>
           ))}

@@ -1,55 +1,54 @@
 import * as React from "react";
 import Card from "@mui/material/Card";
-import CardActions from "@mui/material/CardActions";
 import CardMedia from "@mui/material/CardMedia";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import EditIcon from "@mui/icons-material/Edit";
-import { btnStyle } from "../../styles/globalStyles";
+import { Box, Divider, Typography } from "@mui/material";
 import useStockRequest from "../../services/useStockRequest";
-import { CardHeader } from "@mui/material";
+import CardActionsBar from "../CardActionsBar";
+import { colors } from "../../styles/theme";
 
 export default function BrandCard({ brand, handleOpen, setInfo }) {
   const { deleteStock } = useStockRequest();
 
   return (
-    <Card
-      sx={{
-        maxWidth: 345,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#DBDBDB",
-        width: "350px",
-        height: "450px",
-        p: 2,
-      }}
-    >
-      <CardHeader title={brand?.name} />
+    <Card sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
       <CardMedia
         component="img"
-        sx={{
-          p: 1,
-          objectFit: "contain",
-          objectPosition: "center",
-          height: "250px",
-        }}
         image={brand?.image}
-        alt={brand?.name}
+        alt={brand?.name ? `Logo von ${brand.name}` : ""}
+        sx={{
+          height: 140,
+          objectFit: "contain",
+          bgcolor: colors.muted,
+          p: 2,
+        }}
       />
-      <CardActions>
-        <DeleteOutlineIcon
-          sx={btnStyle}
-          onClick={() => deleteStock("brands", brand._id)}
-        />
-        <EditIcon
-          sx={btnStyle}
-          onClick={() => {
-            handleOpen();
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 1,
+          pl: 2,
+          pr: 1,
+          py: 1,
+          flexGrow: 1,
+        }}
+      >
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }} noWrap>
+          {brand?.name}
+        </Typography>
+      </Box>
+      <Divider />
+      <Box sx={{ px: 1, py: 0.5 }}>
+        <CardActionsBar
+          name={brand?.name}
+          onEdit={() => {
             setInfo(brand);
+            handleOpen();
           }}
+          onDelete={() => deleteStock("brands", brand?._id)}
         />
-      </CardActions>
+      </Box>
     </Card>
   );
 }

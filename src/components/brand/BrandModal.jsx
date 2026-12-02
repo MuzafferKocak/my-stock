@@ -2,7 +2,7 @@ import * as React from "react";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Button from "@mui/material/Button";
-import { TextField } from "@mui/material";
+import { TextField, Typography } from "@mui/material";
 import { modalStyle } from "../../styles/globalStyles";
 import useStockRequest from "../../services/useStockRequest";
 
@@ -28,9 +28,12 @@ export default function BrandModal({ open, handleClose, info, setInfo }) {
       open={open}
       onClose={handleClose}
       aria-labelledby="modal-modal-title"
-      aria-describedby="modal-modal-description"
+     
     >
       <Box sx={modalStyle}>
+        <Typography id="modal-modal-title" variant="h6" component="h2" sx={{ mb: 2 }}>
+          {info._id ? "Edit Brand" : "New Brand"}
+        </Typography>
         <Box
           sx={{ display: "flex", flexDirection: "column", gap: 2 }}
           component={"form"}

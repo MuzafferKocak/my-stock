@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Button from "@mui/material/Button";
 import InputLabel from "@mui/material/InputLabel";
-import { FormControl, MenuItem, Select, TextField } from "@mui/material";
+import { FormControl, MenuItem, Select, TextField, Typography } from "@mui/material";
 import { modalStyle } from "../../styles/globalStyles";
 import useStockRequest from "../../services/useStockRequest";
 
@@ -27,9 +27,12 @@ export default function ProductModal({ open, handleClose, info, setInfo }) {
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
+       
       >
         <Box sx={modalStyle}>
+          <Typography id="modal-modal-title" variant="h6" component="h2" sx={{ mb: 2 }}>
+            {"New Product"}
+          </Typography>
           <Box
             sx={{ display: "flex", flexDirection: "column", gap: 2 }}
             component={"form"}
