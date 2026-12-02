@@ -1,4 +1,5 @@
 import { toastErrorNotify, toastSuccessNotify } from "../helper/ToastNotify";
+import { getErrorMessage } from "../helper/errorMessage";
 import {
   fetchFail,
   fetchStart,
@@ -25,7 +26,7 @@ const useApiRequest = () => {
       navigate("/stock");
     } catch (error) {
       dispatch(fetchFail());
-      toastErrorNotify("Anmeldung nicht Erfolgreich");
+      toastErrorNotify(`Anmeldung nicht erfolgreich: ${getErrorMessage(error)}`);
       console.log(error);
     }
   };
@@ -37,6 +38,9 @@ const useApiRequest = () => {
       navigate("/stock");
     } catch (error) {
       dispatch(fetchFail());
+      toastErrorNotify(
+        `Registrierung nicht erfolgreich: ${getErrorMessage(error)}`
+      );
     }
   };
   const logout = async () => {
@@ -48,7 +52,7 @@ const useApiRequest = () => {
 
     } catch (error) {
       dispatch(fetchFail());
-      toastErrorNotify("Abmeldung nicht Erfolgreich");
+      toastErrorNotify(`Abmeldung nicht erfolgreich: ${getErrorMessage(error)}`);
     }
   };
   return { login, register, logout };

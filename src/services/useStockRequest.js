@@ -7,6 +7,7 @@ import {
 import useAxios from "./useAxios";
 import { useDispatch } from "react-redux";
 import { toastErrorNotify, toastSuccessNotify } from "../helper/ToastNotify";
+import { getErrorMessage } from "../helper/errorMessage";
 
 const useStockRequest = () => {
   const { axiosToken } = useAxios();
@@ -21,7 +22,9 @@ const useStockRequest = () => {
 
       dispatch(getStockSuccess({ stockData, path }));
     } catch (error) {
-      toastErrorNotify(`${path} Daten konnten nicht abgerufen werden.`);
+      toastErrorNotify(
+        `${path} Daten konnten nicht abgerufen werden: ${getErrorMessage(error)}`
+      );
       dispatch(fetchFail());
       console.log(error);
     }
@@ -33,7 +36,9 @@ const useStockRequest = () => {
       toastSuccessNotify(`${path} erfolgreich gelöscht.`);
       getStock(path);
     } catch (error) {
-      toastErrorNotify(`${path} wurde nicht gelöscht.`);
+      toastErrorNotify(
+        `${path} wurde nicht gelöscht: ${getErrorMessage(error)}`
+      );
       dispatch(fetchFail());
       console.log(error);
     }
@@ -45,7 +50,9 @@ const useStockRequest = () => {
       toastSuccessNotify(`${path} erfolgreich hinzugefügt.`);
       getStock(path);
     } catch (error) {
-      toastErrorNotify(`${path} konnte nicht hinzugefügt werden.`);
+      toastErrorNotify(
+        `${path} konnte nicht hinzugefügt werden: ${getErrorMessage(error)}`
+      );
       dispatch(fetchFail());
       console.log(error);
     }
@@ -58,7 +65,9 @@ const useStockRequest = () => {
       toastSuccessNotify(`${path} erfolgreich aktualisiert`);
       getStock(path);
     } catch (error) {
-      toastErrorNotify(`${path} konnte nicht aktualisiert werden`);
+      toastErrorNotify(
+        `${path} konnte nicht aktualisiert werden: ${getErrorMessage(error)}`
+      );
       dispatch(fetchFail());
       console.log(error);
     }
@@ -88,7 +97,9 @@ const useStockRequest = () => {
         })
       );
     } catch (error) {
-      toastErrorNotify(`Daten konnten nicht abgerufen werden.`);
+      toastErrorNotify(
+        `Daten konnten nicht abgerufen werden: ${getErrorMessage(error)}`
+      );
       console.log(error);
       dispatch(fetchFail());
     }
