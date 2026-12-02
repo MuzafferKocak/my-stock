@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import BrandCard from "../components/brand/BrandCard";
 import { useEffect, useState } from "react";
@@ -6,6 +6,7 @@ import useStockRequest from "../services/useStockRequest";
 import { useSelector } from "react-redux";
 import BrandModal from "../components/brand/BrandModal";
 import { CardSkeleton, ErrorMessage } from "../components/DataFetchMessages";
+import PageHeader from "../components/PageHeader";
 
 const Brands = () => {
   const { getStock } = useStockRequest();
@@ -27,17 +28,13 @@ const Brands = () => {
 
   return (
     <Box>
-      <Typography variant="h4" color={"#07473C"} component="div" mb={2}>
-        Brands
-      </Typography>
-      <Button
-        variant="contained"
-        onClick={handleOpen}
+      <PageHeader
+        title="Brands"
+        description="Marken deiner Produkte."
+        buttonText="New Brand"
+        onButtonClick={handleOpen}
         disabled={error}
-        sx={{ bgcolor: "#23453F", "&:hover": { backgroundColor: "#1D8574" } }}
-      >
-        New Brands
-      </Button>
+      />
 
       {loading && (
         <CardSkeleton>

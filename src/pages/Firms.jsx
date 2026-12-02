@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import useStockRequest from "../services/useStockRequest";
 import { useSelector } from "react-redux";
-import { Button, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import FirmCard from "../components/firms/FirmCard";
 import FirmModal from "../components/firms/FirmModal";
 import { CardSkeleton, ErrorMessage } from "../components/DataFetchMessages";
 import BrandCard from "../components/brand/BrandCard";
+import PageHeader from "../components/PageHeader";
 
 const Firms = () => {
   const { getStock } = useStockRequest();
   const { firms, error, loading } = useSelector((state) => state.stock);
-  const [open, setOpen] = useState();
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
 
   const [info, setInfo] = useState({
@@ -37,21 +37,13 @@ const Firms = () => {
 
   return (
     <div>
-      <Typography variant="h4" color={"#07473C"} component="div" mb={2}>
-        Firms
-      </Typography>
-      <Button
-        variant="contained"
-        onClick={handleOpen}
-        sx={{
-          mb: 1,
-          bgcolor: "#23453F",
-          "&:hover": { backgroundColor: "#1D8574" },
-        }}
+      <PageHeader
+        title="Firms"
+        description="Lieferanten, bei denen du einkaufst."
+        buttonText="New Firm"
+        onButtonClick={handleOpen}
         disabled={error}
-      >
-        New Firm
-      </Button>
+      />
 
       <FirmModal
         open={open}

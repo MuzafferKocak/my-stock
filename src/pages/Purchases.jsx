@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import useStockRequest from "../services/useStockRequest";
-import { Button, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import { ErrorMessage, TableSkeleton } from "../components/DataFetchMessages";
 import PurchasesTable from "../components/purchases/PurchasesTable";
 import PurchasesModal from "../components/purchases/PurchasesModal";
+import PageHeader from "../components/PageHeader";
 
 const Purchases = () => {
   const { getStockData } = useStockRequest();
   const { purchases, loading, error } = useSelector((state) => state.stock);
 
-  const [open, setOpen] = useState();
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
 
   const initialState = {
@@ -34,21 +34,13 @@ const Purchases = () => {
 
   return (
     <div>
-      <Typography variant="h4" color={"#07473C"} component="div" mb={2}>
-        Purchases
-      </Typography>
-      <Button
-        variant="contained"
-        onClick={handleOpen}
-        sx={{
-          mb: 2,
-          bgcolor: "#23453F",
-          "&:hover": { backgroundColor: "#1D8574" },
-        }}
+      <PageHeader
+        title="Purchases"
+        description="Einkäufe erhöhen den Lagerbestand."
+        buttonText="New Purchase"
+        onButtonClick={handleOpen}
         disabled={error}
-      >
-        New Purchases
-      </Button>
+      />
 
       {loading && (
         <TableSkeleton>

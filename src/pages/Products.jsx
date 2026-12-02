@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import useStockRequest from "../services/useStockRequest";
-import { Button, Typography } from "@mui/material";
 import ProductTable from "../components/products/ProductTable";
 import ProductModal from "../components/products/ProductModal";
 import { useSelector } from "react-redux";
 import { ErrorMessage, TableSkeleton } from "../components/DataFetchMessages";
+import PageHeader from "../components/PageHeader";
 
 const Products = () => {
   const { getStock } = useStockRequest();
   const { products, loading, error } = useSelector((state) => state.stock);
 
-  const [open, setOpen] = useState();
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
 
   const initialState = { categoryId: "", brandId: "", name: "" };
@@ -30,21 +30,13 @@ const Products = () => {
 
   return (
     <div>
-      <Typography variant="h4" color={"#07473C"} component="div" mb={2}>
-        Product
-      </Typography>
-      <Button
-        variant="contained"
-        onClick={handleOpen}
-        sx={{
-          mb: 2,
-          bgcolor: "#23453F",
-          "&:hover": { backgroundColor: "#1D8574" },
-        }}
+      <PageHeader
+        title="Products"
+        description="Alle Produkte mit aktuellem Lagerbestand."
+        buttonText="New Product"
+        onButtonClick={handleOpen}
         disabled={error}
-      >
-        New Product
-      </Button>
+      />
 
       {loading && (
         <TableSkeleton>

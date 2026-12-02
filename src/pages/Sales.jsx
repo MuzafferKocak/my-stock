@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import useStockRequest from "../services/useStockRequest";
-import { Button, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import { ErrorMessage, TableSkeleton } from "../components/DataFetchMessages";
 
 import SalesTable from "../components/sales/SalesTable";
 import SalesModal from "../components/sales/SalesModal";
+import PageHeader from "../components/PageHeader";
 
 const Sales = () => {
   const { getStock } = useStockRequest();
   const { sales, loading, error } = useSelector((state) => state.stock);
 
-  const [open, setOpen] = useState();
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
 
   const initialState = {
@@ -36,21 +36,13 @@ const Sales = () => {
 
   return (
     <div>
-      <Typography variant="h4" color={"#07473C"} component="div" mb={2}>
-        Sales
-      </Typography>
-      <Button
-        variant="contained"
-        onClick={handleOpen}
-        sx={{
-          mb: 2,
-          bgcolor: "#23453F",
-          "&:hover": { backgroundColor: "#1D8574" },
-        }}
+      <PageHeader
+        title="Sales"
+        description="Verkäufe senken den Lagerbestand."
+        buttonText="New Sale"
+        onButtonClick={handleOpen}
         disabled={error}
-      >
-        New Sales
-      </Button>
+      />
 
       {loading && (
         <TableSkeleton>
