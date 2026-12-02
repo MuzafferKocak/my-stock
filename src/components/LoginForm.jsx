@@ -2,6 +2,7 @@ import { object, string } from "yup";
 import { Form } from "formik";
 import Box from "@mui/material/Box";
 import { Button, TextField } from "@mui/material";
+import PasswordField from "./PasswordField";
 
 export const loginSchema = object({
   email: string()
@@ -26,71 +27,40 @@ const LoginForm = ({
   isSubmitting,
 }) => {
   return (
-    <Form>
-      <Box
-        sx={{
-          width: "450px",
-          maxWidth: "500px",
-          m: "auto",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: 2,
-        }}
-      >
+    <Form noValidate>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <TextField
           label="Email"
           name="email"
           id="email"
           type="email"
-          variant="outlined"
+          autoComplete="email"
           value={values.email}
           onChange={handleChange}
           onBlur={handleBlur}
           error={touched.email && Boolean(errors.email)}
           helperText={touched.email && errors.email}
-          sx={{
-            width: "100%",
-            maxWidth: "100%",
-            "@media (max-width:600px)": {
-              width: "70%",
-            },
-          }}
         />
-        <TextField
-          label="password"
+        <PasswordField
+          label="Password"
           name="password"
           id="password"
-          type="password"
-          variant="outlined"
+          autoComplete="current-password"
           value={values.password}
           onChange={handleChange}
           onBlur={handleBlur}
           error={touched.password && Boolean(errors.password)}
           helperText={touched.password && errors.password}
-          sx={{
-            width: "100%",
-            maxWidth: "100%",
-            "@media (max-width:600px)": {
-              width: "70%",
-            },
-          }}
         />
         <Button
           variant="contained"
           type="submit"
+          size="large"
+          fullWidth
           disabled={isSubmitting}
-          sx={{
-            mt: 2,
-            width: "100%",
-            maxWidth: "100%",
-            "@media (max-width:600px)": {
-              width: "70%",
-            },
-          }}
+          sx={{ mt: 1, minHeight: 48 }}
         >
-          Submit
+          Sign in
         </Button>
       </Box>
     </Form>
