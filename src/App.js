@@ -1,22 +1,12 @@
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { ThemeProvider } from "@mui/material/styles";
 import AppRouter from "./router/AppRouter";
-import { grey, blueGrey } from "@mui/material/colors";
 import { Provider } from "react-redux";
 import store, { persistor } from "./app/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { ToastContainer } from "react-toastify";
+import theme from "./styles/theme";
 
 function App() {
-  const theme = createTheme({
-    palette: {
-      primary: {
-        main: grey["900"],
-      },
-      secondary: {
-        main: blueGrey["900"],
-      },
-    },
-  });
   return (
     <>
       <ThemeProvider theme={theme}>
@@ -25,7 +15,7 @@ function App() {
             <AppRouter />
           </PersistGate>
         </Provider>
-        <ToastContainer />
+        <ToastContainer position="bottom-right" />
       </ThemeProvider>
     </>
   );

@@ -1,5 +1,12 @@
+//* Aktions-Knoepfe (Bearbeiten/Loeschen) in Karten und Tabellen:
 export const btnStyle = {
-  "&:hover": { color: "#D53535", cursor: "pointer" },
+  color: "text.secondary",
+  "&:hover": { color: "primary.main", backgroundColor: "action.hover" },
+};
+
+export const deleteBtnStyle = {
+  color: "text.secondary",
+  "&:hover": { color: "error.main", backgroundColor: "#FEF2F2" },
 };
 
 export const modalStyle = {
@@ -7,20 +14,24 @@ export const modalStyle = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
+  width: "min(440px, calc(100vw - 32px))",
+  maxHeight: "calc(100vh - 32px)",
+  overflowY: "auto",
   bgcolor: "background.paper",
-  border: "2px solid #000",
+  borderRadius: 3,
   boxShadow: 24,
-  p: 4,
+  p: { xs: 3, sm: 4 },
 };
+
 export const backgroundStyle = {
-  backgroundColor: "#c8c3cc",
+  backgroundColor: "background.default",
   minHeight: "100vh",
   margin: 0,
 };
+
 export const background = {
-  backgroundColor: "#c8c3cc",
-  color: "#060608",
+  backgroundColor: "background.default",
+  color: "text.primary",
   minHeight: "100vh",
   margin: 0,
 };
