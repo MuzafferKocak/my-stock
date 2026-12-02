@@ -17,6 +17,7 @@ const stockSlice = createSlice({
   reducers: {
     fetchStart: (state) => {
       state.loading = true;
+      state.error = false; //* alten Fehler bei neuer Anfrage zuruecksetzen
     },
     // getFirmsSuccess: (state, { payload }) => {
     //   state.loading = false;
