@@ -1,99 +1,52 @@
 import * as React from "react";
-import Box from "@mui/material/Box";
-import { DataGrid, GridActionsCellItem, GridToolbar } from "@mui/x-data-grid";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import Card from "@mui/material/Card";
+import Chip from "@mui/material/Chip";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import useStockRequest from "../../services/useStockRequest";
 import { useSelector } from "react-redux";
-import { btnStyle } from "../../styles/globalStyles";
+import { actionsColumn, gridProps, nameColumn, numberColumn } from "../tableHelpers";
+
+//* Bestand mit Status (Text + Farbe, nie nur Farbe):
+const StockChip = ({ value }) => {
+  if (!value) {
+    return <Chip size="small" color="error" variant="outlined" label="Out of stock" />;
+  }
+  if (value < 5) {
+    return <Chip size="small" color="warning" variant="outlined" label={`${value} · low`} />;
+  }
+  return <Chip size="small" color="success" variant="outlined" label={value} />;
+};
 
 export default function ProductTable() {
   const { deleteStock } = useStockRequest();
   const { products } = useSelector((state) => state.stock);
-  const getRowId = (row) => row._id;
-  const columns = [
-    { field: "_id", headerName: "#", minWidth: 150, flex: 1.4 },
-    {
-      field: "categoriesId",
-      headerName: "Categories",
-      headerAlign: "center",
-      align: "center",
-      flex: 1,
-      minWidth: 100,
 
-      valueGetter: (value, row) => row.categoryId?.name,
-    },
-    {
-      field: "brandId",
-      headerName: "Brands",
-      headerAlign: "center",
-      align: "center",
-      width: 150,
-      flex: 1.2,
-      valueGetter: (value, row) => row.brandId?.name,
-    },
-    {
-      field: "name",
-      headerName: "Name",
-      headerAlign: "center",
-      align: "center",
-      flex: 1.1,
-      miWidth: 110,
-    },
-    {
-      field: "quantity",
-      headerName: "Stock",
-      type: "number",
-      sortable: true,
-      headerAlign: "center",
-      align: "center",
-      width: 160,
-    },
-    {
-      field: "actions",
-      type: "actions",
-      headerName: "Actions",
-      getActions: (props) => {
-        return [
-          <GridActionsCellItem
-            icon={<DeleteForeverIcon />}
-            onClick={() => deleteStock("products", props.id)}
-            label="Delete"
-            sx={btnStyle}
-          />,
-        ];
-      },
-    },
+  const columns = [
+    nameColumn("categoryId", "Category"),
+    nameColumn("brandId", "Brand"),
+    { field: "name", headerName: "Name", flex: 1.4, minWidth: 160 },
+    numberColumn("quantity", "Stock", {
+      minWidth: 130,
+      renderCell: ({ value }) => <StockChip value={value} />,
+    }),
+    actionsColumn({
+      getName: (row) => row.name,
+      onDelete: (row) => deleteStock("products", row._id),
+    }),
   ];
 
   return (
-    <Box sx={{ width: "100%", mt: 1 }}>
+    <Card>
       <DataGrid
+        {...gridProps}
+        initialState={{
+          ...gridProps.initialState,
+          sorting: { sortModel: [{ field: "name", sort: "asc" }] },
+        }}
         rows={products}
         columns={columns}
-        initialState={{
-          pagination: {
-            paginationModel: {
-              pageSize: 5,
-            },
-          },
-        }}
-        pageSizeOptions={[5, 10, 25, 50, 75]}
-        checkboxSelection
-        disableRowSelectionOnClick
-        getRowId={getRowId}
         slots={{ toolbar: GridToolbar }}
-        sx={{
-          "& .MuiDataGrid-columnHeader": {
-            backgroundColor: "#AACEC8",
-            color: "#060608",
-            fontSize: "1.1rem",
-          },
-          "& .MuiDataGrid-cell": {
-            color: "#060608",
-            fontSize: "1rem",
-          },
-        }}
       />
-    </Box>
+    </Card>
   );
 }

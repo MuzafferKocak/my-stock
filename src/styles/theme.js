@@ -35,7 +35,10 @@ const theme = createTheme({
       main: "#334155",
       contrastText: "#FFFFFF",
     },
+    //* Status-Farben dunkel genug fuer Text auf Weiss (>= 4.5:1):
     error: { main: "#DC2626" },
+    warning: { main: "#B45309" },
+    success: { main: "#047857" },
     background: {
       default: colors.background,
       paper: "#FFFFFF",
