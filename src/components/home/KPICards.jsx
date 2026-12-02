@@ -1,84 +1,95 @@
-import Paper from "@mui/material/Paper";
+import { Box, Card, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid2";
 import EuroIcon from "@mui/icons-material/Euro";
-import { Avatar, Box, Stack, Typography } from "@mui/material";
-import { LocalMall, ShoppingBasket } from "@mui/icons-material";
-import { amber, deepPurple, pink } from "@mui/material/colors";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useSelector } from "react-redux";
+import { colors } from "../../styles/theme";
+
+export const formatEuro = (value) =>
+  (value || 0).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
 
 const KPICards = () => {
   const { sales, purchases } = useSelector((state) => state.stock);
 
-  const totalSales = sales?.reduce((acc, sale) => acc + sale.amount, 0);
-  const totalPurchases = purchases?.reduce(
-    (acc, purchases) => acc + purchases.amount,
-    0
-  );
+  const totalSales = sales?.reduce((acc, sale) => acc + sale.amount, 0) || 0;
+  const totalPurchases =
+    purchases?.reduce((acc, purchase) => acc + purchase.amount, 0) || 0;
+  const profit = totalSales - totalPurchases;
 
   const kpiData = [
     {
-      id: 1,
       title: "Sales",
-      icon: <EuroIcon sx={{ fontSize: "1.8rem" }} />,
-      amount: totalSales.toLocaleString("de-DE") + "€",
-      color: deepPurple[700],
-      bgColor: deepPurple[100],
+      caption: `${sales?.length || 0} Verkäufe`,
+      icon: <EuroIcon />,
+      amount: totalSales,
+      color: colors.sales,
+      bgColor: "#D1FAE5",
     },
     {
-      id: 2,
       title: "Profit",
-      icon: <ShoppingBasket sx={{ fontSize: "1.8rem" }} />,
-      amount: (totalSales - totalPurchases).toLocaleString("de-DE") + "€",
-      color: pink[700],
-      bgColor: pink[100],
+      caption: profit < 0 ? "Verlust (Verkäufe − Einkäufe)" : "Verkäufe − Einkäufe",
+      icon: profit < 0 ? <TrendingDownIcon /> : <TrendingUpIcon />,
+      amount: profit,
+      color: colors.profit,
+      bgColor: "#FEF3C7",
     },
     {
-      id: 3,
       title: "Purchases",
-      icon: <LocalMall sx={{ fontSize: "1.8rem" }} />,
-      amount: totalPurchases.toLocaleString("de-DE") + "€",
-      color: amber[700],
-      bgColor: amber[100],
+      caption: `${purchases?.length || 0} Einkäufe`,
+      icon: <ShoppingCartIcon />,
+      amount: totalPurchases,
+      color: colors.purchases,
+      bgColor: "#E0E7FF",
     },
   ];
 
   return (
-    <Stack
-      justifyContent={"center"}
-      alignContent={"center"}
-      flexWrap={"wrap"}
-      direction={"row"}
-      gap={2}
-    >
+    <Grid container spacing={2}>
       {kpiData.map((data) => (
-        <Paper
-          key={data.id}
-          elevation={3}
-          sx={{
-            display: "flex",
-            justifyContent: "flex-start",
-            width: 255,
-            p: 2,
-            gap: 2,
-            bgcolor: "#AACEC8",
-          }}
-        >
-          <Avatar
-            sx={{
-              bgcolor: data.bgColor,
-              color: data.color,
-              width: 60,
-              height: 60,
-            }}
-          >
-            {data.icon}
-          </Avatar>
-          <Box>
-            <Typography variant="button">{data.title}</Typography>
-            <Typography variant="h5">{data.amount}</Typography>
-          </Box>
-        </Paper>
+        <Grid key={data.title} size={{ xs: 12, sm: 4 }}>
+          <Card sx={{ p: 2.5, height: "100%" }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                mb: 1.5,
+              }}
+            >
+              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
+                {data.title}
+              </Typography>
+              <Box
+                aria-hidden="true"
+                sx={{
+                  display: "grid",
+                  placeItems: "center",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 2,
+                  bgcolor: data.bgColor,
+                  color: data.color,
+                }}
+              >
+                {data.icon}
+              </Box>
+            </Box>
+            <Typography
+              variant="h5"
+              component="p"
+              sx={{ fontVariantNumeric: "tabular-nums" }}
+            >
+              {formatEuro(data.amount)}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              {data.caption}
+            </Typography>
+          </Card>
+        </Grid>
       ))}
-    </Stack>
+    </Grid>
   );
 };
 
