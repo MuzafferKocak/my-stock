@@ -1,3 +1,5 @@
+> **Umgezogen:** Dieses Projekt wird jetzt im Repository [stock-app](https://github.com/MuzafferKocak/stock-app) weiterentwickelt (Frontend und Backend zusammen, kompletter Verlauf). Live: https://my-stock-flame.vercel.app
+
 My Stock - Bestandsverwaltungs-App 
 
 My Stock ist eine Anwendung zur Verwaltung von Beständen, mit der Benutzer ihre Produkte einfach verwalten können. Diese App enthält grundlegende Funktionen wie Verkaufs-, Einkaufs-, Produkt-, Marken- und Firmendatenverwaltung. Benutzer können sich anmelden, ein Konto erstellen, ihre Produkte hinzufügen und bearbeiten sowie den Bestand überwachen.
